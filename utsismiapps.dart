@@ -99,17 +99,31 @@ class _FragmentGenerateTextState extends State<FragmentGenerateImage> {
                                         radius.circular(200)
                                       ), // borderradius.all
                                       gradient: LinearGradient(
-                                      )
-                                    )
-                                  )
-                                }
-                              ),
-                            )
-                          ]
-                        )
-                      }
-                    )
-                  )
+                                        begin: Aligment.topCenter,
+                                        end: Alingment.center,
+                                        color: [
+                                          color.blue,
+                                          color.blueAccent
+                                        ],
+                                      ) // LinearGradient
+                                    ), // BoxDecoration
+                                    child: const Icon(
+                                      Icons.camera_alt_outlined,
+                                      color: Color.white,
+                                      size: 35,
+                                    ), // Icon
+                                  ), //Container
+                                }, // GestureDecoration
+                              ),, //Flexible 
+                              const Text(
+                                'kamera',
+                              ), // Text
+                            ),
+                          ], // Coloumn
+                        ),
+                      } // Row
+                    ) // Container 
+                  ); // Padding 
                 )
               }
             )
@@ -118,4 +132,136 @@ class _FragmentGenerateTextState extends State<FragmentGenerateImage> {
       }
     )
   )
+child: Container(
+  margin: const EdgeInsets.all(20),
+  width: size.width,
+  height: 250,
+  child: DottedBorder(
+    borderType: borderType.RRect,
+    radius: const Color(0xFFSASASA)
+    strokeWidth: 1,
+    dashPattern: const [5, 5],
+    child: SizedBox.expand(
+      child: FittedBox(
+        child: Image.file != null
+        ? image.file(fille(image.file!.path),
+        fit: boxFit.cover) // Image.File 
+        : const Icon(
+          Icons.image_outlined,
+          color: color(0xFFSASASA),
+        ), // Icon
+      ), FittedBox
+    ), SizedBox.expand
+  ), // DottedBorder
+), // Container
+}, // GestureDetector
+Container(
+  margin: const EdgeInsets.symmetric(horizontal: 20),
+  child: TextField(
+    controller: TextEditingController,
+    onChanged: (text) {
+      setState(() {});
+    },
+    decoration: InputDecoration(
+      suffixIcon: TextEditingController.text.isEmpty
+      ? IconButton(icon,
+      onPressed: () {
+        TextEditingController.clear();
+        visibleSP = lse;
+        iamgeFile = null;
+        setState((){};
+        )
+      },
+      icon: const Icon(icon.cancel, color: color.red)) // 
+      : null, 
+      focusedBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: color: Color.amber,
+        width: 1
+      ), // BorderSide
+      borderRadius: BorderRadius.circular(15),
+  ), // outlineinputborder
+  enabledBorder: OutlineInputBorder(
+    borderSide: const BorderSide(color: color (0xFFSASASA), width: 1),
+    borderRadius: BorderRadius(15), 
+  ), // outlineinputborder
+  labelText: 'Enter your request here' ,
+  labelStyle:  const TextStyle(color: color.black)
+), // inputdecoration
+  ), // textfiled
+), // container
+padding(
+  padding: const EdgeInsets.all(20),
+  child: elevatedBotton(
+    style: elevatedBotton.styleFrom(
+      backgroundColor: const color(0xFFSASASA),
+      shape: const StadiumBorder()
+    ), 
+    onPressed: () {
+      if (TextEditingController.text.isEmpty || imageFile -- null) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Row(
+            children: [
+           icon (
+            icons.error_outline,
+             color: color.white,
+           ), // icon
+           SizedBox(width: 10),
+           Expanded(
+            child: Text(
+              'ups! keyword dan gambar tidak boleh kosong' ,
+              style: textstyle(
+                color: color.white,
+                fontFamily: 'Chirp' ) // textstyle
+              ), // text
+            ), // expanded
+           ),
+          )
+        ), // Row 
+        backgroundColor: Color.red,
+        shape: StadiumBorder(),
+        behavior: snackBehaviour.floating,
+      }, // SnackBar
+    } 
+    else {
+      visibleSP = true;
+      GenerativeModel model = GenerativeModel(
+        model: 'gemini-1.5-flash-latest', apiKey: API_KEY); //GenerativeAModel
+        model.generateconten([
+          content.multi([
+            textPart(textEditingController.text),
+            if (imageFile != null)
+            datapart('image/jpeg',
+            file(imagaeFile!.path).readAsBytesSync();
+            ) // DataPart
+          ]), 
+        ]).then ((value)) => setState(( {
+          strAnswer = Value.text.toString();
+        }); 
+      )
+    }, 
+    child: const Text('Send'),
+  ), // ElevatedButton
+), // Padding
+Visibility(
+  visible: visibleSO,
+  child: padding(
+    padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+    child: Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        border: Border.all(color: const color(0xFFSASASA)),
+        borderRadius: const BorderRadius.all(Radius.circular(15))
+      ), // BoxDecoration
+      child: MarkDownBody(data: strAnswer),
+     ), // Container
+  ) // Padding
+) //Visibility
+//get from gallery
+getfromgallery() async {
+  final pickedFile = await imagePicker.pickerImage(soucer: ImageSource.gallery);
+  if (pickedFile != null ) {
+    setState(( {
+      ImgeFile = File(pickedFile.path);
+    }); 
+  }
 }
